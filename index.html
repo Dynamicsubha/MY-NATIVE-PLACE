@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Village</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+    body {
+      background: #f4f4f4;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Front Page */
+    .hero {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+      text-align: center;
+    }
+    .hero video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+    .hero h1 {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 4rem;
+      color: white;
+      text-align: center;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff8, 0 0 20px #f06; }
+      to   { text-shadow: 0 0 20px #0ff, 0 0 40px #0f6; }
+    }
+    /*Button Menu*/
+    body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* Navbar Styling */
+.menu {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: #333;
+  z-index: 1000;
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.menu ul li {
+  margin: 0;
+}
+
+.menu ul li a {
+  display: block;
+  padding: 15px 20px;
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.menu ul li a:hover {
+  background: #ff4081;
+  border-radius: 5px;
+}
+
+/* Sections */
+section {
+  min-height: 100vh;
+  padding: 80px 20px; /* 80px top padding to avoid overlap with navbar */
+}
+
+     /* ===== Animated Background ===== */
+    #village-overview {
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 2rem 1rem;
+      position: relative;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    #village-overview::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(15,118,110,0.05), rgba(14,165,233,0.05));
+      z-index: -1;
+      animation: bgMove 15s linear infinite;
+    }
+
+    @keyframes bgMove {
+      0% {background-position: 0 0;}
+      50% {background-position: 200px 200px;}
+      100% {background-position: 0 0;}
+    }
+
+    /* ===== Section Styling ===== */
+    .vf-section {
+      position: relative;
+      padding: 2rem 1rem;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.85);
+      box-shadow: 0 10px 30px rgba(16,24,40,0.08);
+      overflow: hidden;
+      margin-bottom: 3rem;
+      animation: fadeInSection 700ms ease both;
+    }
+
+    @keyframes fadeInSection {
+      from { opacity: 0; transform: translateY(12px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    .vf-section h2 {
+      font-size: 2rem;
+      color: #0f766e;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    /* ===== Subsection Grid ===== */
+    .vf-subsection {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    @media(min-width: 900px){
+      .vf-subsection {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+      .vf-subsection .map {
+        grid-column: span 2;
+      }
+    }
+
+    /* ===== Card Styling ===== */
+    .vf-card {
+      background: rgba(255,255,255,0.95);
+      border-radius: 15px;
+      padding: 1rem;
+      box-shadow: 0 8px 20px rgba(2,6,23,0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .vf-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(2,6,23,0.15);
+    }
+
+    .vf-card h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: #064e48;
+    }
+
+    .vf-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #334155;
+      line-height: 1.4;
+    }
+
+    .vf-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-top: 0.5rem;
+      transition: transform 0.3s ease;
+    }
+
+    .vf-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .vf-card iframe {
+      width: 100%;
+      height: 300px;
+      border: none;
+      border-radius: 12px;
+      margin-top: 0.5rem;
+    }
+    .vf-card h3 {
+  font-size: 1.3rem;
+  color: #0f766e;
+  text-shadow: 0 0 5px rgba(0,255,200,0.4);
+  transition: text-shadow 0.3s ease;
+}
+
+.vf-card:hover h3 {
+  text-shadow: 0 0 10px #06b6d4, 0 0 20px #3b82f6;
+}
+.vf-card:hover p{
+  text-shadow: 0 0 8px rgba(236, 72, 153, 0.6),0 0 15px rgba(244, 114, 182, 0.4);
+}
+
+    /* Optional decorative pulse for map label */
+    .map-label {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15,118,110,0.2);
+      color: #064e48;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      z-index: 1;
+      pointer-events: none;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity:0.8;}
+      50% { transform: scale(1.05); opacity:1;}
+      100% { transform: scale(1); opacity:0.8;}
+    }
+    #history {
+  background: linear-gradient(135deg, #e0f7fa, #ffffff);
+}
+
+#culture {
+  background: linear-gradient(135deg, #fce4ec, #ffffff);
+}
+
+#education {
+  background: linear-gradient(135deg, #ede7f6, #ffffff);
+}
+
+#facilities {
+  background: linear-gradient(135deg, #e8f5e9, #ffffff);
+}
+
+#economy {
+  background: linear-gradient(135deg, #fff3e0, #ffffff);
+}
+#generation{
+  background: linear-gradient(135deg, #fff3e0, #ffffff);
+}
+#community{
+  background: linear-gradient(135deg, #fff3e0, #ffffff);
+}
+#tourism{
+  background: linear-gradient(135deg, #fff3e0, #ffffff);
+}
+#knowledge{
+  background: linear-gradient(135deg, #fff3e0, #ffffff);
+}
+#future{
+  background: linear-gradient(135deg, #fff3e0, #ffffff);
+}
+.vf-section h2 {
+  font-size: 2.5rem;
+  text-align: center;
+  background: linear-gradient(90deg, #ff6a00, #ee0979);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  animation: glowText 2s ease-in-out infinite alternate;
+}
+
+@keyframes glowText {
+  from { text-shadow: 0 0 10px rgba(255, 0, 100, 0.5); }
+  to   { text-shadow: 0 0 25px rgba(255, 100, 0, 0.8); }
+}
+.back-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #06b6d4, #3b82f6);
+  color: white;
+  font-weight: bold;
+  border-radius: 30px;
+  text-decoration: none;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.back-btn:hover {
+  background: linear-gradient(135deg, #3b82f6, #06b6d4);
+  transform: scale(1.05);
+}
+#generation-tree {
+  padding: 40px;
+  background: #f8f9fa;
+}
+
+#generation-tree h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+  font-weight: 600;
+}
+
+.tree ul {
+  padding-top: 20px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  list-style-type: none;
+}
+
+.tree li {
+  text-align: center;
+  position: relative;
+  padding: 20px 5px 0 5px;
+}
+
+.tree li::before, .tree li::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 50%;
+  border-top: 2px solid #ccc;
+  width: 50%;
+  height: 20px;
+}
+
+.tree li::after {
+  right: auto;
+  left: 50%;
+  border-left: 2px solid #ccc;
+}
+
+.tree li:only-child::before, .tree li:only-child::after {
+  display: none;
+}
+
+.tree li:first-child::before, .tree li:last-child::after {
+  border: 0 none;
+}
+
+.tree li:last-child::before {
+  border-right: 2px solid #ccc;
+  border-radius: 0 5px 0 0;
+}
+
+.tree li:first-child::after {
+  border-radius: 5px 0 0 0;
+}
+
+.person {
+  display: inline-block;
+  border: 1px solid #999;
+  padding: 10px 15px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  font-weight: 500;
+}
+.person small {
+  display: block;
+  font-size: 12px;
+  color: #666;
+}
+  #contact {
+  padding: 50px;
+  background: #eef2ff; /* light blue background */
+}
+
+.contact-container {
+  max-width: 600px;
+  margin: auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+#contact h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.contact-form label {
+  display: block;
+  margin: 10px 0 5px;
+  font-weight: 500;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.contact-form button {
+  background: #2563eb;
+  color: white;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  width: 100%;
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  background: #1e40af;
+}
+  </style>
+</head>
+<body>
+
+  <!-- Front Page -->
+  <div class="hero">
+    <video autoplay muted loop>
+      <source src="img/video.mp4" type="video/mp4">
+    </video>
+    <h1>🌿 Welcome to  jagannathpur. 🌿</h1>
+    <div class="menu">
+      <ul>
+    <li><a href="#history">History</a></li>
+    <li><a href="#culture">Culture</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#facilities">Facilities</a></li>
+    <li><a href="#economy">Economy</a></li>
+    <li><a href="#generation">Generation</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="#tourism">Tourism</a></li>
+    <li><a href="#knowledge">Knowledge</a></li>
+    <li><a href="#future">Future</a></li>
+    <li><a href="#interactive">Interactives</a></li>
+    <li><a href="#contact">Contact</a></li>
+    </div>
+  </ul>
+  </div>
+  
+
+  <!-- 1. History -->
+  <div class="vf-section" id="history">
+    <h2>History of the Village</h2>
+    <div class="vf-subsection">
+      <div class="vf-card">
+        <h3>Geography</h3>
+        <p>Jagannathpur is a small rural village located in Kendrapara District, Odisha, India. Its geography is characterized by its location within the deltaic region of Kendrapara, with the nearest railway station located some distance away, though it has access to public and private bus services for connectivity.</p>
+        <img src="img/geography.jpg" alt="Geography">
+      </div>
+      <div class="vf-card">
+        <h3>Demographics</h3>
+        <p>Jagannathpur village in the Derabish block of Kendrapara district had a population of 1,600 people as of the 2011 census, consisting of 235 families. The estimated population for 2025 is 1,500, projecting a 11.42% increase from the 2011 census.</p>
+        <img src="img/Demography.jpeg" alt="Demographics">
+      </div>
+      <div class="vf-card map">
+        <div class="map-label">Map</div>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14941.40153568094!2d86.34577096484243!3d20.57374391006446!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a1bc52cf8ce8d31%3A0x3de40c60b6ab6084!2sJaganathpur%2C%20Odisha!5e0!3m2!1sen!2sin!4v1757713720622!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top: 1.5rem;">
+  <a href="index.html" class="back-btn">⬅ Back to Home</a>
+</div>
+
+  <!-- 2. Lifestyle & Culture -->
+  <div class="vf-section" id="culture">
+    <h2>Lifestyle & Culture</h2>
+    <div class="vf-subsection">
+      <div class="vf-card">
+        <h3>Traditions</h3>
+        <p>Tradition in our village reflects the soul of rural life. Village preserve age-old customs, beliefs, and practices that are passed down from one generation to another. These traditions are expressed through festivals, folk songs, dances, dress, food habits, and rituals connected to farming and seasons.People celebrate harvest festivals with joy, worship nature and deities for prosperity, and maintain close ties with their community. Respect for elders, hospitality towards guests, and unity in social events are considered essential values. Traditional occupations, handicrafts, and oral stories also form a strong part of cultural heritage.</p>
+        <img src="img/tradition.jpg" alt="Traditions">
+      </div>
+      <div class="vf-card">
+        <h3>Occupation</h3>
+        <p>There are the villages primary occupation is agricultural activities.Most Villagers depend on Farming, growing crops such as rice,wheat,pulsesand vegetables according to the season.Along with farming activities like animal husbandry,fishing,and dairy farming.A few may also run shops, work in companies or other services like teaching,tailoring,transportaion etc..
+        village occupation are closely linked with nature and season.</p>
+        <img src="img/occupation.jpg" alt="Occupation">
+      </div>
+      <div class="vf-card">
+        <h3>Language</h3>
+        <p>Generally the village people used to talk in odia Language.
+        Language in a village is not just a way of communication, but a reflection of its culture, identity, and heritage. Most villages have their own regional dialects or mother tongues, which are often different from the formal language spoken in towns and cities. These dialects carry unique expressions, proverbs, and folk tales that preserve the wisdom and traditions of the community.In daily life, villagers use their native language to share stories, sing folk songs, celebrate festivals, and teach children moral values. Elders play an important role in passing down these languages to the younger generation, ensuring that the village’s cultural roots remain strong.Most of the people in village is not educated but they should know the way of talking and respect.</p>
+        <img src="img/language.jpg" alt="Language">
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top: 1.5rem;">
+  <a href="index.html" class="back-btn">⬅ Back to Home</a>
+</div>
+
+  <!-- 3. Education -->
+  <div class="vf-section" id="education">
+    <h2>Education</h2>
+    <div class="vf-subsection">
+      <div class="vf-card">
+        <h3>College</h3>
+        <p>There is a College located near to our village .that is Veer Hanuman Jew College or Veer Hanuman Jew Mahavidyalaya is a Degree college located in our area .established to provide integral,value-based education to rural students,primarily offering Arts and Science Courses at the +2 and +3 level.it Founded by local elites in 1982.It is affiliated with CHSE,odisha and Utkal University.</p>
+        <img src="img/college.jpeg" alt="College">
+      </div>
+      <div class="vf-card">
+        <h3>School</h3>
+        <p>There are a school located in this area.Arteswar High School,located in Jagannath pur ,Kendrapada District,odisha.was established in 1986.There are both primary school and also High School under one boundary.The school is in a place of peace and near arteswar temple.all the students are usually go to school first they are pray the god then entering to the school.the Teachers are very co-operative and encourage the students to achieve thier goals and to keep in high position of the school name.</p>
+        <img src="img/school.jpg" alt="School">
+      </div>
+      <div class="vf-card">
+        <h3> Coaching</h3>
+        <p>There is also have a coaching center in this area.Students are like to go the coaching center for the better development and studying more things like the academic syllabus and the out of syllabus with any other curicular activities.</p>
+        <img src="img/coaching.jpg" alt="Library">
+      </div>
+      <div class="vf-card">
+        <h3>Other Academy</h3>
+        <p>There is some other curiculum activity center present in our area .there is a dance school or dance academy "Star Dance Academy"present in out area .the academy provide the platform to the childrens to achieve their goals and also helps to make their dream true.</p>
+        <img src="img/academy.jpg" alt="Animal Husbandry">
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top: 1.5rem;">
+  <a href="index.html" class="back-btn">⬅ Back to Home</a>
+</div>
+
+  <!-- 4. Facilities -->
+  <div class="vf-section" id="facilities">
+    <h2>Facilities</h2>
+    <div class="vf-subsection">
+      <div class="vf-card">
+        <h3>Health Facilities</h3>
+        <p>in this area you can find homopathic clinics ,which offers specialized care and has a strong reputation.
+        And also there is a Goverment Medical that provide free treatement,vaccination,and maternal care.schemes like Ayushman Bharat and BSKY ensure that poor families recieve.
+      affordable healthcare,Ambulance services are available for emergencies.
+    and regular health camps are organized for villagers.</p>
+        <img src="img/Medical.jpg" alt="Health">
+      </div>
+      <div class="vf-card">
+        <h3>Water & Electricity</h3>
+        <p>The village has a piped water supply system that delivers clean drinking water to households.Hand pumps and borewells are available in common areas to meet daily needs.Water storage tanks ensure uninterrupted supply even during summer.
+        The village is also connected to the main power grid, ensuring households receive electricity for lighting, fans, and basic appliances.</p>
+        <img src="img/water.jpg" alt="Water & Electricity">
+      </div>
+      <div class="vf-card">
+        <h3> Market</h3>
+        <p>The village has a weekly market (haat) where people sell and buy daily necessities.Fresh vegetables, fruits, grains, and household items are easily available in the local market.Farmers sell their agricultural products directly, ensuring fair income.Small shops and vendors provide essential goods for daily life.The market serves as a hub of social interaction and community bonding.</p>
+        <img src="img/market.jpg" alt=" Market">
+      </div>
+      <div class="vf-card">
+        <h3>Transport</h3>
+        <p>The village is connected to nearby towns and cities through well-maintained roads.Public buses and auto-rickshaws provide regular transport services for Many households use bicycles and motorbikes as the main mode of daily travel.Transport facilities help students reach schools and farmers carry goods to markets.</p>
+        <img src="img/transport.jpg" alt="transport">
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top: 1.5rem;">
+  <a href="index.html" class="back-btn">⬅ Back to Home</a>
+</div>
+
+  <!-- 5. Economy -->
+  <div class="vf-section" id="economy">
+    <h2>Economy</h2>
+    <div class="vf-subsection">
+      <div class="vf-card">
+        <h3>Agricultural Products</h3>
+        <p>Agriculture is the main source of livelihood for most villagers.The fertile soil and favorable climate help in growing paddy, wheat, pulses, and vegetables.Farmers also cultivate seasonal crops like maize, mustard, and groundnut.Modern techniques such as irrigation pumps and fertilizers are used along with traditional farming.Animal husbandry, dairy, and poultry support the agricultural economy.The surplus produce is sold in local markets, contributing to the income of farmers.</p>
+        <img src="img/agricultura.jpg" alt="Agriculture">
+      </div>
+      <div class="vf-card">
+        <h3>Natural Resources</h3>
+        <p>The village is rich in natural resources like fertile soil, water bodies, and greenery.Rivers, ponds, and wells provide water for drinking, irrigation, and daily use.Agricultural land is the most valuable resource, supporting farming activities.Trees and forests around the village provide wood, fruits, and medicinal plants.Some villages also have resources like sand, clay, or stone used for construction.These resources not only meet the needs of the villagers but also support the local economy.</p>
+        <img src="img/resources.jpg" alt="Resources">
+      </div>
+      <div class="vf-card">
+        <h3>Animal Husbandry</h3>
+        <p>Animal husbandry is an important occupation that supports the rural economy.Villagers rear cows, buffaloes, goats, and sheep for milk, meat, and wool.Poultry farming provides eggs and chicken for daily needs and income.Bullocks and buffaloes are also used for ploughing fields and transportation.Dairy farming ensures a regular supply of milk and dairy products.Animal dung is used as organic manure and biogas, promoting sustainable farming.</p>
+        <img src="img/animal.jpg" alt="Animal Husbandry">
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top: 1.5rem;">
+  <a href="index.html" class="back-btn">⬅ Back to Home</a>
+</div>
+
+  !-- Generation Tree Section -->
+  <section class="vf-section" id="generation">
+    <div class="tree-container">
+      <h2>Generation Tree of Jagannathpur</h2>
+      <div class="tree">
+        <ul>
+          <li>
+            <div class="person">Gopinath Pradhan <br><small>b.1930</small></div>
+            <ul>
+              <li>
+                <div class="person">Ramachandra Pradhan <br><small>b.1956</small></div>
+                <ul>
+                  <li>
+                    <div class="person">Satyaranjan Pradhan <br><small>b.1980</small></div>
+                    <ul>
+                      <li><div class="person">Arjun Pradhan <br><small>b.2005</small></div></li>
+                      <li><div class="person">Bina Pradhan <br><small>b.2008</small></div></li>
+                    </ul>
+                  </li>
+                  <li><div class="person">Kunal Pradhan <br><small>b.1985</small></div></li>
+                </ul>
+              </li>
+              <li>
+                <div class="person">Saraswati Devi <br><small>b.1958</small></div>
+                <ul>
+                  <li><div class="person">Manas Pradhan <br><small>b.1982</small></div></li>
+                  <li>
+                    <div class="person">Sunita Devi <br><small>b.1988</small></div>
+                    <ul>
+                      <li><div class="person">Rajat <br><small>b.2012</small></div></li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top: 1.5rem;">
+      <a href="index.html" class="back-btn">⬅ Back to Home</a>
+    </div>
+  </section>
+
+  <!-- 6. Social Life & Community -->
+  <div class="vf-section" id="community">
+    <h2>Social Life & Community</h2>
+    <div class="vf-subsection">
+      <div class="vf-card">
+        <h3>Village Bank</h3>
+        <p>The village has a bank that provides essential financial services to the people.Villagers can open savings accounts to keep their money safe.The bank offers loans to farmers for seeds, fertilizers, and equipment.Self-Help Groups (SHGs) and women’s groups often take loans for small businesses.Digital banking and ATMs are helping villagers adopt modern financial practices.The presence of the bank promotes savings, investment, and overall economic growth in the village.</p>
+        <img src="img/bank.webp" alt="Bank">
+      </div>
+      <div class="vf-card">
+        <h3>Village Panchayat</h3>
+        <p>The Nahanga Gram Panchayat is the local self-government body of the village.It looks after the development and welfare activities of the village.The Panchayat takes care of basic facilities like roads, water supply, electricity, and sanitation.It implements government schemes for farmers, women, and students.</p>
+        <img src="img/panchayat.jpg" alt="Village Panchayat">
+      </div>
+      <div class="vf-card">
+        <h3>Village Unity Events</h3>
+        <p>A special event is organized every year to strengthen unity among the villagers.People of all age groups come together and participate in cultural programs, games, and social activities.Traditional songs, dances, and dramas showcase the village’s culture and heritage.</p>
+        <img src="img/event.jpg" alt="Village Unity Events">
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top: 1.5rem;">
+  <a href="index.html" class="back-btn">⬅ Back to Home</a>
+</div>
+
+  <!-- 7. Tourism -->
+  <div class="vf-section" id="tourism">
+    <h2>Tourism</h2>
+    <div class="vf-subsection">
+      <div class="vf-card">
+        <h3>Temples</h3>
+        <p>Kendrapara has a rich history.and also its village,such as Jagannathpur,the region is known for celebrating the Triveni Utsav , a site where the river Gobari.This scared event occures in the month Last of January or the First of February month.On this day the lord Arateswar's ceremonial bath,devotes take their holy dips at the sangam</p>
+        <img src="img/tourist.jpg" alt="Temple">
+      </div>
+      <div class="vf-card">
+        <h3>Historical Places</h3>
+        <p>In the past, raghudeipur located in our area villages were known as favorite hunting spots for local kings.The dense forests and wide open fields provided shelter to wild animals like deer, wild boar, and birds.Kings and royal families often visited these areas for hunting expeditions, which were considered a mark of bravery and royal pastime.</p>
+        <img src="img/Historical.jpeg" alt="Historical Place">
+      </div>
+      <div class="vf-card">
+        <h3>Local Food</h3>
+        <p>As this village is situated in kendrapada district . and the kendrapada is famous for the lod baladev jew and Rasaboli so our village is also famous for the lord baladev jew's prasad Rasaboli.and many other things that all are famous in our locality but among them rasabali is most famous and also another things "Potoli Pitha" is also famous in our locality .these two sweets is most famous in our area.</p>
+        <img src="img/rasabali.webp" alt="Local Food">
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top: 1.5rem;">
+  <a href="index.html" class="back-btn">⬅ Back to Home</a>
+</div>
+
+  <!-- 8. Knowledge & Documentation -->
+  <div class="vf-section" id="knowledge">
+    <h2>Knowledge & Documentation</h2>
+    <div class="vf-subsection">
+      <div class="vf-card">
+        <h3>Event</h3>
+        <p>The most famous occasion or festival of my village is the triveni.Thats held in the month of Last of January and First of February .This occasion is due to pray and worship of lord "Mahadev".The devotes come to this place to worship the god.This yatra is held in the "Arteswar temple" in our village Jagannathpur.The villagers must be gave a amount of money and other things that essential for the festival .Peoples come Here to this time to pray the god.</p>
+        <img src="img/gallery1.jpg" alt="Photo Gallery">
+      </div>
+      <div class="vf-card">
+        <h3>Digital Archive</h3>
+        <p>The Digital Archive of Jagannathpur is a collection that preserves the rich heritage, culture, and progress of the village in digital form. It showcases the past, reflects the present, and guides the future development of the village.our village had get a award for the event of "Triveni" that held in our village.The event is awarded by the district collector for the best event award.</p>
+        <img src="img/document.jpg" alt="Digital Archive">
+      </div>
+      <div class="vf-card">
+        <h3>Village Timeline</h3>
+        <p>The history of Jagannathpur Village reflects a journey of growth and transformation through different ages. In the ancient period, Jagannathpur began as a small settlement surrounded by fertile lands and natural resources, which supported farming and community life. During the medieval era, the village flourished culturally with the construction of temples and the celebration of traditional fairs and festivals. In the colonial period, the people of Jagannathpur actively participated in social reforms and the freedom movement, while modern education slowly entered the village.</p>
+        <img src="img/timeline.jpeg" alt="Village Timeline">
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top: 1.5rem;">
+  <a href="index.html" class="back-btn">⬅ Back to Home</a>
+</div>
+
+  <!-- 9. Future Development -->
+  <div class="vf-section" id="future">
+    <h2>Future Development</h2>
+    <div class="vf-subsection">
+      <div class="vf-card">
+        <h3>Ongoing Projects</h3>
+        <p>Road Construction & Repair – Building and maintaining pucca (cemented) village roads.2. Electricity & Water Supply – Ongoing work to provide 24/7 electricity and safe drinking water connections.3. Sanitation Project – Construction of toilets under Swachh Bharat Abhiyan.4. Housing Scheme – Houses being built for poor families under Pradhan Mantri Awas Yojana.5. Market Development – Setting up rural haats (weekly markets) with better facilities.</p>
+        <img src="img/project.jpg" alt="Ongoing Projects">
+      </div>
+      <div class="vf-card">
+        <h3>Needs</h3>
+        <p>Proper healthcare facilities for all villagers.""Better roads and transportation services.""Clean drinking water and regular electricity supply.""Good schools, colleges, and libraries for education.""Employment opportunities for youth and women."</p>
+        <img src="img/need.eps" alt="Village Needs">
+      </div>
+      <div class="vf-card">
+        <h3>Vision for the Future</h3>
+        <p>"Our vision is to build a self-reliant and modern village with strong cultural roots.""We aim for better education, healthcare, and sustainable development for all.""Future goals include improved infrastructure, digital growth, and green energy.""We dream of a united, prosperous, and eco-friendly village."</p>
+        <img src="img/vision.jpg" alt="Vision for Future">
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top: 1.5rem;">
+  <a href="index.html" class="back-btn">⬅ Back to Home</a>
+</div>
+
+  <!-- 10. Extra Interactive Ideas -->
+  <div class="vf-section" id="interactive">
+    <h2>Extra Interactive Ideas</h2>
+    <div class="vf-subsection">
+      <div class="vf-card">
+        <h3>Village Directory</h3>
+        <p>Village Name - Jagannath Pur <br>
+            District - Kendrapada<br>
+            Block - Derabish<br>
+            Population - 1500<br>
+            House Holds - 256<br>
+            Major Occupation - Agriculture<br>
+          </p>
+        <img src="img/directory.jpg" alt="Village Directory">
+      </div>
+      <div class="vf-card">
+        <h3>Event Calendar</h3>
+        <p>Our village event calendar keeps everyone updated about upcoming festivals, fairs, and cultural programs.""Stay informed about panchayat meetings, social gatherings, and unity celebrations.""The calendar highlights traditional rituals, sports events, and important community days.""It helps villagers plan and actively participate in every celebration together."</p>
+        <img src="img/calender.jpeg" alt="Event Calendar">
+      </div>
+      <div class="vf-card">
+        <h3>Kids’ Games</h3>
+        <p>Children in the village enjoy playing traditional outdoor games like kabaddi, gilli-danda, kho-kho, and hide-and-seek.They also play cricket, football, and badminton in open fields.In the evenings, kids gather near playgrounds, village squares, or under big trees to play together.</p>
+        <img src="img/playing.jpg" alt="Kids Games">
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top: 1.5rem;">
+  <a href="index.html" class="back-btn">⬅ Back to Home</a>
+</div>
+
+</section>
+<!-- Contact Us Section -->
+<section class="vf-section" id="contact">
+  <div class="contact-container">
+    <h2>Contact Us</h2>
+    <p>If you have any queries or suggestions about Jagannathpur Village, feel free to reach us.</p>
+
+    <form class="contact-form">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" placeholder="Write your message..." required></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+  <div style="text-align:center; margin-top: 1.5rem;">
+  <a href="index.html" class="back-btn">⬅ Back to Home</a>
+</div>
+</section>
+
+  <script>
+    // Fade-in effect on scroll
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    faders.forEach(fader => { appearOnScroll.observe(fader); });
+  </script>
+
+</body>
+</html>
